@@ -1,3 +1,8 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const nicknameInput = document.getElementById("nickname");
 const genreSelect = document.getElementById("genre");
@@ -203,3 +208,20 @@ const firebaseConfig = {
   messagingSenderId: "234073722648",
   appId: "1:234073722648:web:2a7a083dea0da8cbe6186d"
 };
+// Firebaseを初期化
+const app = initializeApp(firebaseConfig);
+
+// Firestore（データベース）
+const db = getFirestore(app);
+
+// 認証
+const auth = getAuth(app);
+
+// 匿名ログイン
+signInAnonymously(auth)
+  .then(() => {
+    console.log("Firebaseログイン成功！");
+  })
+  .catch((error) => {
+    console.error("ログインエラー:", error);
+  });
