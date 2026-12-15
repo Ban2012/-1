@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
@@ -37,13 +38,16 @@ const detailPanel = document.getElementById("detailPanel");
 const detailContent = document.getElementById("detailContent");
 const backButton = document.getElementById("backButton");
 
+// 招待コードは最初は非表示
+inviteCodeDisplay.hidden = true;
+
 // 固定グループコード
 const GROUP_ID = "KANSAIJUNIA";
 const GROUP_NAME = "GAG NOTE";
 
 // Firebase設定
 const firebaseConfig = {
-  apiKey: "AIzaSyAzIKBOjTc6tGEDn3zcouzLjkhpmSLT0w8",
+  apiKey: "AIzaSyAzIKBOjTc6tGEDn3zcouzLjkhpmSL0T0w8",
   authDomain: "gag-note.firebaseapp.com",
   projectId: "gag-note",
   storageBucket: "gag-note.firebasestorage.app",
@@ -611,6 +615,9 @@ async function joinGroup() {
     return;
   }
 
+  // 参加確認が終わるまでは非表示
+  inviteCodeDisplay.hidden = true;
+
   try {
     const user = await authReady;
     const groupRef = doc(db, "groups", GROUP_ID);
@@ -648,6 +655,7 @@ async function joinGroup() {
     alert("共通グループに参加できたよ！");
   } catch (error) {
     console.error("グループ参加エラー:", error);
+    inviteCodeDisplay.hidden = true;
     alert("参加できなかったよ：" + error.message);
   }
 }
@@ -661,8 +669,10 @@ function setActiveGroup(groupId) {
   localStorage.setItem("gagGroupId", groupId);
   localStorage.setItem("gagGroupName", GROUP_NAME);
 
-  groupStatus.textContent =
-    "参加中：GAG NOTE（招待コード：" + GROUP_ID + "）";
+  groupStatus.textContent = "参加中：GAG NOTE";
+
+  // メンバー確認後に招待コードを表示
+  inviteCodeDisplay.hidden = false;
 
   unsubscribeEntries = onSnapshot(
     collection(db, "groups", groupId, "entries"),
@@ -747,6 +757,7 @@ authReady.then(async (user) => {
   const savedGroupId = localStorage.getItem("gagGroupId");
 
   if (savedGroupId !== GROUP_ID) {
+    inviteCodeDisplay.hidden = true;
     groupStatus.textContent = "共通グループに参加してね。";
     return;
   }
@@ -765,9 +776,11 @@ authReady.then(async (user) => {
     } else {
       localStorage.removeItem("gagGroupId");
       localStorage.removeItem("gagGroupName");
+      inviteCodeDisplay.hidden = true;
       groupStatus.textContent = "共通グループに参加してね。";
     }
   } catch (error) {
+    inviteCodeDisplay.hidden = true;
     console.error("グループ復元エラー:", error);
   }
 });
