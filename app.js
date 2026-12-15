@@ -24,6 +24,7 @@ import {
 
 // HTMLの要素
 const nicknameInput = document.getElementById("nickname");
+const inviteCodeDisplay = document.getElementById("inviteCodeDisplay");
 const genreSelect = document.getElementById("genre");
 const subgenreSelect = document.getElementById("subgenre");
 const subgenreArea = document.getElementById("subgenreArea");
