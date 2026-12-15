@@ -29,39 +29,24 @@
       <h2>グループ</h2>
       <p>友達と同じノートを共有しよう。</p>
 
-      <label for="groupName">グループ名</label>
-      <input id="groupName" type="text" placeholder="例：クラスのギャグ部">
-
-      <button id="createGroupButton" class="main-button">
-        グループを作成する
-      </button>
-
-      <hr>
-
-      <label for="inviteCode">招待コード</label>
-      <input id="inviteCode" type="text" placeholder="招待コードを入力">
-
-      <button id="joinGroupButton" class="main-button">
-        グループに参加する
-      </button>
-
       <p id="groupStatus">グループに参加していません。</p>
+      <p>共通招待コード：<strong>KANSAIJUNIA</strong></p>
+
+      <label for="nickname">ニックネーム</label>
+      <input id="nickname" type="text" placeholder="名前を入力">
+      
+      <button id="joinGroupButton" class="main-button">
+        共通グループに参加する
+      </button>
     </section>
 
     <section class="categories">
-      <button class="category-button" id="oneShot">
-        一発芸
-      </button>
-      <button class="category-button" id="shortSkits">
-        ショートコント
-      </button>
+      <button class="category-button" id="oneShot">一発芸</button>
+      <button class="category-button" id="shortSkits">ショートコント</button>
     </section>
 
     <section class="panel">
       <h2>ネタを追加する</h2>
-
-      <label for="nickname">ニックネーム</label>
-      <input id="nickname" type="text" placeholder="名前を入力">
 
       <label for="genre">ジャンル</label>
       <select id="genre">
@@ -87,9 +72,7 @@
       <label for="content">ネタの内容</label>
       <textarea id="content" placeholder="ネタの内容を入力"></textarea>
 
-      <button id="saveButton" class="main-button">
-        ネタを保存する
-      </button>
+      <button id="saveButton" class="main-button">ネタを保存する</button>
     </section>
 
     <section class="panel">
@@ -104,6 +87,11 @@
       <div id="entryList">
         <p class="empty-message">まだネタがありません。</p>
       </div>
+    </section>
+
+    <section class="panel" id="detailPanel" hidden>
+      <button id="backButton">一覧に戻る</button>
+      <div id="detailContent"></div>
     </section>
   </main>
 
