@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>ギャグノート</title>
+  <meta name="description" content="みんなのギャグをひとつのノートに。">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+  <header class="header">
+    <h1>GAG NOTE</h1>
+    <p>みんなのギャグをひとつのノートに。</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>ギャグノートへようこそ。</h2>
+      <p>お気に入りのネタを記録しよう。</p>
+    </section>
+
+    <section class="categories">
+      <button class="category-button" id="oneShot">
+        一発芸
+      </button>
+      <button class="category-button" id="shortSkits">
+        ショートコント
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>ネタを追加する</h2>
+
+      <label for="nickname">ニックネーム</label>
+      <input id="nickname" type="text" placeholder="名前を入力">
+
+      <label for="genre">ジャンル</label>
+      <select id="genre">
+        <option value="一発芸">一発芸</option>
+        <option value="ショートコント">ショートコント</option>
+      </select>
+
+      <div id="subgenreArea">
+        <label for="subgenre">サブジャンル</label>
+        <select id="subgenre">
+          <option value="">選択してください</option>
+        </select>
+
+        <div class="subgenre-add">
+          <input id="newSubgenre" type="text" placeholder="新しいサブジャンル">
+          <button id="addSubgenre">追加</button>
+        </div>
+      </div>
+
+      <label for="title">ネタのタイトル</label>
+      <input id="title" type="text" placeholder="タイトル">
+
+      <label for="content">ネタの内容</label>
+      <textarea id="content" placeholder="ネタの内容を入力"></textarea>
+
+      <button id="saveButton" class="main-button">
+        ネタを保存する
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>みんなのネタ一覧</h2>
+
+      <div class="filters">
+        <button class="filter-button active" data-filter="すべて">すべて</button>
+        <button class="filter-button" data-filter="一発芸">一発芸</button>
+        <button class="filter-button" data-filter="ショートコント">ショートコント</button>
+      </div>
+
+      <div id="entryList">
+        <p class="empty-message">まだネタがありません。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>GAG NOTE</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
