@@ -193,3 +193,13 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+// Firebaseの設定
+const firebaseConfig = {
+  apiKey: "AIzaSyAzIKBOjTc6tGEDn3zcouzLjkhpmSLT0w8",
+  authDomain: "gag-note.firebaseapp.com",
+  projectId: "gag-note",
+  storageBucket: "gag-note.firebasestorage.app",
+  messagingSenderId: "234073722648",
+  appId: "1:234073722648:web:2a7a083dea0da8cbe6186d"
+};
