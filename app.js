@@ -181,3 +181,15 @@ document.getElementById("shortSkits").addEventListener("click", () => {
 updateSubgenres();
 updateGenreArea();
 renderEntries();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.log("オフライン対応が有効になりました！");
+      })
+      .catch(error => {
+        console.error("登録エラー:", error);
+      });
+  });
+}
